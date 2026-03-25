@@ -1,0 +1,302 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+
+/* ================= NAV 1 ================= */
+
+.nav-container {
+  width: 100%;
+  background-color: #0473ea;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 40px;
+  box-sizing: border-box;
+  flex-wrap: wrap;
+}
+
+.time-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+}
+
+.time-box i {
+  font-size: 16px;
+}
+
+.time,
+.con1 {
+  font-size: 15px;
+  font-weight: 500;
+  margin: 0;
+  white-space: nowrap;
+}
+
+.con1:hover{
+  color: #29b292;
+  transition: 0.3s ease;
+  cursor: pointer;
+}
+
+.contact {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.social-icon {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.social-color {
+  color: #fff;
+  font-size: 16px;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.social-color:hover {
+  transform: scale(1.15);
+  opacity: 0.8;
+}
+
+.contact .time-box:not(:last-child)::after {
+  margin-left: 15px;
+  color: rgba(255,255,255,0.6);
+}
+
+@media (max-width: 1024px) {
+  .nav-container {
+    padding: 10px 20px;
+  }
+
+  .time,
+  .con1 {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-container {
+    display: none;
+  }
+
+  .contact {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .contact .time-box::after {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .time,
+  .con1 {
+    font-size: 13px;
+  }
+
+  .social-icon {
+    margin-top: 5px;
+  }
+}
+
+
+/* ========================= nav 2 ====================== */
+
+.contain-box {
+  width: 100%;
+  height: 120px;
+  background-color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  position: relative;
+  padding: 15px 0;
+}
+
+.title {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo-img {
+  width: 130px;
+  height: auto;
+}
+
+.enquire {
+  margin-top: 0;
+  background-color: #0473ea;
+  padding: 10px 16px;
+  border-radius: 40px;
+  font-weight: 600;
+  text-align: center;
+  min-width: 100px;
+}
+
+.enquire-modal {
+  display: inline-block;
+  width: 100%;
+  color: #fff;
+  text-decoration: none;
+}
+
+.enquire-modal {
+  color: #fff;
+  text-decoration: none;
+}
+
+.enquire:hover {
+  background-color: #29b292;
+  transition: 0.4s ease;
+  cursor: pointer;
+}
+
+
+/* ================= MENU ================= */
+
+.nav-menu {
+  display: flex;
+  list-style: none;
+}
+
+.nav-menu li {
+  position: relative;
+}
+
+.li-color {
+  text-decoration: none;
+  font-weight: 500;
+  color: #0473ea;
+  padding: 14px 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 20px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+  min-width: 64px;
+}
+
+.li-color:hover {
+  background-color: #1a73e8;
+  color: #ffffff;
+  transition: 0.3s ease;
+}
+
+.li-color:focus {
+  box-shadow: 0 0 0 2px rgba(4, 115, 234, 0.4);
+}
+
+
+/* ================= DROPDOWN ================= */
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: white;
+  min-width: 10px;
+  display: none;
+  list-style: none;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  z-index: 10;
+}
+
+.dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+
+/* ================= MOBILE RESPONSIVE ================= */
+
+.menu-icon {
+  display: none;
+}
+
+
+/* 🔥 MOBILE MENU FIX */
+@media (max-width: 992px) {
+
+  .menu-icon {
+    display: block;
+    font-size: 22px;
+    cursor: pointer;
+  }
+
+  .title-list {
+    position: fixed;
+    top: 0;
+    left: -260px;
+    width: 260px;
+    height: 100vh;
+    background: #fff;
+    padding-top: 120px;
+    transition: 0.4s ease;
+    z-index: 2000;
+
+    /* 🔥 SCROLL FIX */
+    overflow-y: auto;
+  }
+
+  .title-list.active {
+    left: 0;
+  }
+
+  .nav-menu {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .nav-menu li {
+    width: 100%;
+  }
+
+  .li-color {
+    padding: 14px 20px;
+    border-radius: 0;
+  }
+
+  .dropdown-menu {
+    position: static;
+    box-shadow: none;
+    display: none;
+  }
+
+  .dropdown:hover .dropdown-menu {
+    display: block;
+  }
+
+}
+
+
+@media (max-width: 768px) {
+
+  .title {
+    align-items: flex-start;
+  }
+
+  .logo-img {
+    width: 110px;
+  }
+
+  .enquire {
+    padding: 8px 14px;
+    font-size: 14px;
+  }
+
+}
+
